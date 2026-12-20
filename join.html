@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Join family on Cashtrail</title><link rel="icon" href="img/icon.png"><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap bar"><a class="brand" href="./"><img src="img/icon.png" alt="">Cashtrail</a></div></header>
+<main class="wrap doc">
+<h1>You're invited to connect on Cashtrail</h1>
+<div id="ok">
+<p class="meta">Someone in your family invited you. Open Cashtrail to accept. You'll see exactly what is shared before anything happens.</p>
+<p><a class="btn" id="open" href="#">Open in Cashtrail</a></p>
+<h2>Don't have Cashtrail yet?</h2>
+<p>Install it first, sign in with Google, then come back and tap this link again.</p>
+<p><a class="btn" href="test.html">Get Cashtrail</a></p>
+<h2>Button not working?</h2>
+<p>Copy the invite, then in Cashtrail open your photo › Add family member › Join with a code. The code fills in by itself.</p>
+<p><button class="btn" id="copy" type="button">Copy invite</button> <span id="copied"></span></p>
+</div>
+<p id="bad" hidden>This invite link looks incomplete. Ask the person to send it again from Cashtrail.</p>
+<p class="meta">The invite code stays on your phone: it is in the part of the link that is never sent to this website.</p>
+</main>
+<script>
+(function () {
+  var m = (location.hash || "").replace(/\s+/g, "").match(/[A-Za-z0-9]{20}-[A-Za-z0-9_-]{43}/);
+  if (!m) { document.getElementById("ok").hidden = true; document.getElementById("bad").hidden = false; return; }
+  var code = m[0];
+  document.getElementById("open").href = "cashtrail://join/" + code;
+  document.getElementById("copy").onclick = function () {
+    var t = "Cashtrail family invite: " + code;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
+      function () { document.getElementById("copied").textContent = "Copied"; },
+      function () { prompt("Copy this:", t); });
+  };
+})();
+</script>
+</body></html>
