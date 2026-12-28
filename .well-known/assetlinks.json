@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aistudio.expensetracker.mrvkxz",
+      "sha256_cert_fingerprints": [
+        "C2:4E:67:CA:B4:72:66:06:30:69:E3:57:8B:7E:C2:E5:B3:12:15:46:10:5E:89:1A:A0:9A:1A:CD:67:5E:3F:20"
+      ]
+    }
+  }
+]
